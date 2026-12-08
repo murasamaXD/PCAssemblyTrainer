@@ -56,7 +56,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3aced3429e5911458f4da2dac9d0f29, type: 3}
   m_Name: MetaHandTrackingAim Standalone
   m_EditorClassIdentifier: Unity.XR.Hands::UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Hand Tracking Aim
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metahandtrackingaim
@@ -169,35 +169,35 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: 1295588177790995382}
-  - {fileID: 7912522208907129021}
-  - {fileID: 7350157694495789064}
-  - {fileID: -6213330524120570081}
-  - {fileID: 8174729613026608590}
-  - {fileID: 1954614083137982404}
   - {fileID: -2780013457975497492}
-  - {fileID: 3800985928250029577}
-  - {fileID: 6456427505104954982}
-  - {fileID: -4806225601703405314}
-  - {fileID: 6015321599245074275}
-  - {fileID: 6919339763958466729}
-  - {fileID: -603502411253337912}
-  - {fileID: -4186021877641757647}
+  - {fileID: -6213330524120570081}
   - {fileID: -608448503208028481}
-  - {fileID: 6758872502208292}
-  - {fileID: -5295129728153510023}
-  - {fileID: 4429591881865931906}
+  - {fileID: 6919339763958466729}
   - {fileID: -4328759424510284965}
+  - {fileID: 3800985928250029577}
   - {fileID: 4698050504323335536}
-  - {fileID: -2182550210509211877}
+  - {fileID: -603502411253337912}
   - {fileID: 6502401302765447926}
-  - {fileID: -413731481467656237}
-  - {fileID: -4899021574396949285}
-  - {fileID: 796298651723324621}
-  - {fileID: -3271380987610582201}
+  - {fileID: 1954614083137982404}
+  - {fileID: -4806225601703405314}
   - {fileID: -7443964368708971785}
+  - {fileID: -5295129728153510023}
+  - {fileID: 6456427505104954982}
+  - {fileID: 7350157694495789064}
+  - {fileID: 6015321599245074275}
+  - {fileID: -2182550210509211877}
+  - {fileID: 7912522208907129021}
+  - {fileID: 4429591881865931906}
+  - {fileID: 8174729613026608590}
+  - {fileID: 1295588177790995382}
+  - {fileID: 6758872502208292}
+  - {fileID: -4186021877641757647}
+  - {fileID: 796298651723324621}
+  - {fileID: -413731481467656237}
   - {fileID: 2884424907286123626}
   - {fileID: 8957308705836594048}
+  - {fileID: -3271380987610582201}
+  - {fileID: -4899021574396949285}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -816,7 +816,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e314dfef9af0904e80129bcc0a79361, type: 3}
   m_Name: HandTracking Standalone
   m_EditorClassIdentifier: Unity.XR.Hands::UnityEngine.XR.Hands.OpenXR.HandTracking
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Hand Tracking Subsystem
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.handtrackingsubsystem
