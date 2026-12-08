@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.unity.xr.hands": "1.10.0",
     "com.unity.xr.openxr": "1.19.0",
     "com.unity.xr.interaction.toolkit": "3.5.1",
     "com.unity.ai.navigation": "2.0.17",
