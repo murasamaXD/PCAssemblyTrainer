@@ -28,3 +28,14 @@ tools/mock_server   — мок-сервер для лаб. 5 (Python, без з�
    `F` — взяти/опустити деталь, `G` — кинути, `Space` — створити деталь, `R` — перезапуск сцени.
 3. Що перевірити: деталі падають і зіштовхуються (лог `[Collision]`), слот під плату підсвічується зеленим
    при правильній деталі й спалахує червоним при неправильній (`OnTriggerEnter`).
+
+## Лабораторна 2 — VR: пересування, захоплення, сокети (XRI + Meta XR Simulator)
+
+Потрібні пакети (додаються до `Packages/manifest.json` автоматично): XR Interaction Toolkit, OpenXR.
+
+1. **Project Settings ▸ XR Plug-in Management** → вкладка PC → увімкнути **OpenXR**; у OpenXR додати профіль
+   **Oculus Touch Controller Profile**.
+2. Встановити Meta XR Simulator (developers.meta.com), запустити його й увімкнути як активний OpenXR runtime;
+   обрати синтетичну кімнату (Synthetic Environment).
+3. **VR Lab ▸ Лаб 2 ▸ 1. Імпортувати Starter Assets (XRI)**, потім **2. Побудувати VR-сцену** → `Lab2_VR.unity`.
+4. Play: телепортація по підлозі, захоплення/кидок деталей, фіксація деталі у слоті (`TypedSocket`).
