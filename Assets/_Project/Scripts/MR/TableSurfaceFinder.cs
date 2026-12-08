@@ -39,7 +39,7 @@ namespace PCTrainer
             result = default;
             if (room == null) return false;
 
-            float floorY = room.FloorAnchor != null ? room.FloorAnchor.transform.position.y : 0f;
+            float floorY = FloorY(room);
 
             if (Best(room, MRUKAnchor.SceneLabels.TABLE, false, floorY, out result))
             {
@@ -58,6 +58,16 @@ namespace PCTrainer
                 return true;
             }
             return false;
+        }
+
+        /// <summary>Висота підлоги: найнижча з площин з міткою FLOOR (в HiFi-сцені підлог може бути кілька).</summary>
+        public static float FloorY(MRUKRoom room)
+        {
+            float y = float.MaxValue;
+            foreach (var a in room.Anchors)
+                if (a != null && (a.Label & MRUKAnchor.SceneLabels.FLOOR) != 0 && a.transform.position.y < y)
+                    y = a.transform.position.y;
+            return y == float.MaxValue ? 0f : y;
         }
 
         static bool Best(MRUKRoom room, MRUKAnchor.SceneLabels mask, bool tableHeightOnly, float floorY,

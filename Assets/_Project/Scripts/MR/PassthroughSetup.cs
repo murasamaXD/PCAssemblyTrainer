@@ -1,5 +1,7 @@
 #if PCT_META_MR
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR;
 
 namespace PCTrainer
 {
@@ -38,7 +40,36 @@ namespace PCTrainer
             }
         }
 
-        void Start() => SetPassthrough(true);
+        void Start()
+        {
+            EnsureFloorOrigin();
+            SetPassthrough(true);
+        }
+
+        /// <summary>
+        /// Дані кімнати (Scene API) відраховуються від ПІДЛОГИ, тому система відстеження має працювати
+        /// в режимі Floor Level — інакше камера опиняється в точці (0,0,0), а контури зсуваються
+        /// на висоту голови. Виставляємо режим і в Meta (OVRManager), і в Unity XR.
+        /// </summary>
+        public void EnsureFloorOrigin()
+        {
+            var manager = FindFirstObjectByType<OVRManager>();
+            if (manager != null) MrReflection.TrySet(manager, "trackingOriginType", "FloorLevel");
+
+            var subsystems = new List<XRInputSubsystem>();
+            SubsystemManager.GetSubsystems(subsystems);
+            foreach (var subsystem in subsystems)
+                subsystem.TrySetTrackingOriginMode(TrackingOriginModeFlags.Floor);
+        }
+
+        /// <summary>Режим відстеження для діагностики в консолі.</summary>
+        public string DescribeOrigin()
+        {
+            var subsystems = new List<XRInputSubsystem>();
+            SubsystemManager.GetSubsystems(subsystems);
+            if (subsystems.Count == 0) return "XR-підсистему не знайдено";
+            return subsystems[0].GetTrackingOriginMode().ToString();
+        }
 
         public void SetPassthrough(bool on)
         {

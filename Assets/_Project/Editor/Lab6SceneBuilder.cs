@@ -140,6 +140,9 @@ namespace PCTrainer.EditorTools
             if (!MrReflection.TrySet(manager, "isInsightPassthroughEnabled", true))
                 Debug.LogWarning("[VR Lab] Не вдалося увімкнути passthrough в OVRManager з коду — поставте галочку " +
                                  "OVRManager ▸ Insight Passthrough & Guardian Boundary ▸ Enable Passthrough вручну.");
+            // Дані кімнати відраховуються від підлоги → відстеження в режимі Floor Level.
+            if (!MrReflection.TrySet(manager, "_trackingOriginType", "FloorLevel"))
+                MrReflection.TrySet(manager, "trackingOriginType", "FloorLevel");
             EditorUtility.SetDirty(manager);
 
             // 3) Шар passthrough (Underlay — під віртуальними об'єктами).
