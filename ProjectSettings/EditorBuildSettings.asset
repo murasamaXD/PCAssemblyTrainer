@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Lab4_Hands.unity
     guid: b8f6fee0bef049a469a1b52012fe480e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Lab5_Network.unity
+    guid: 2ef78720a0f9619438ce54c6ca78965f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 2667e7bb2d50b0f4d90f7d6253567062, type: 2}
