@@ -100,12 +100,23 @@ namespace PCTrainer
             }
 
             sceneLoaded = true;
+            passthrough.EnsureFloorOrigin();
+            LogCoordinateDiagnostics(room);
             string summary = planes.Build(room);
             panel.SetScene("Сцена (Scene API): " + summary, true);
             Debug.Log("[VR Lab 6] Scene API — семантичні площини: " + summary);
 
             PlaceDigitalObject(room);
             anchors.LoadSaved();       // відновлення якоря після «перезапуску» (Local Persistence)
+        }
+
+        /// <summary>Діагностика збігу координат: висота камери має бути ≈ зросту (1,5–1,8 м), підлоги — ≈ 0.</summary>
+        void LogCoordinateDiagnostics(MRUKRoom room)
+        {
+            var cam = Camera.main;
+            Debug.Log($"[VR Lab 6] Координати: камера y={(cam != null ? cam.transform.position.y : float.NaN):F2} м, " +
+                      $"підлога кімнати y={TableSurfaceFinder.FloorY(room):F2} м, " +
+                      $"режим відстеження={passthrough.DescribeOrigin()}");
         }
 
         void PlaceDigitalObject(MRUKRoom room)
